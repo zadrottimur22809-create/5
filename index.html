@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 // ARCHIVE</title>
+<style>
+:root{--bg:#07090c;--fg:#c8d0d8;--dim:#68727d;--line:#26303a;--red:#a43b3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Courier New",monospace;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 2px,#9aa 3px,transparent 4px);mix-blend-mode:screen}
+main{width:min(760px,calc(100% - 32px));margin:9vh auto 50px}
+.top{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--dim);font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(72px,18vw,140px);line-height:1;margin:55px 0 8px;letter-spacing:12px;color:#e1e5e9;text-shadow:3px 0 #34404a,-2px 0 #4a2525}
+.subtitle{color:var(--dim);letter-spacing:3px;font-size:12px}
+.rule{height:1px;background:var(--line);margin:35px 0}
+label{display:block;color:#9aa5b0;font-size:12px;letter-spacing:2px;margin-bottom:12px}
+.entry{display:flex;gap:8px}
+input{min-width:0;flex:1;background:#0b0f14;border:1px solid #394550;color:#e5e9ed;padding:14px;font:18px "Courier New",monospace;letter-spacing:5px;text-transform:uppercase;outline:none}
+input:focus{border-color:#8997a4}
+button{background:#151c23;border:1px solid #53616d;color:#dce2e7;padding:0 20px;font:12px "Courier New",monospace;letter-spacing:2px;cursor:pointer}
+button:hover{background:#202a33}
+#message{min-height:26px;margin-top:12px;color:var(--red);font-size:12px}
+#archive{display:none;border:1px solid #43515d;padding:22px;margin-top:28px;background:#0a0e12}
+#archive h2{margin:0 0 8px;font-size:20px;letter-spacing:3px}
+.file{border-top:1px solid var(--line);padding:13px 0;color:#aeb8c2}
+.file small{display:block;color:var(--dim);font-size:11px}
+.warning{color:#8e999f;font-size:11px;margin-top:36px}
+.blink{animation:blink 1.3s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+@media(max-width:520px){.entry{flex-direction:column}button{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><span>ARCHIVE NODE // 05</span><span>STATUS: <span style="color:#91a98f">ACTIVE</span></span></div>
+  <h1>5</h1>
+  <div class="subtitle">YOU ARE NOT SUPPOSED TO BE HERE.</div>
+  <div class="rule"></div>
+  <label for="key">ENTER ACCESS KEY:</label>
+  <div class="entry">
+    <input id="key" maxlength="20" autocomplete="off" spellcheck="false" placeholder="•••••">
+    <button id="submit">SUBMIT</button>
+  </div>
+  <div id="message" aria-live="polite">WAITING FOR INPUT<span class="blink"> _</span></div>
+
+  <section id="archive">
+    <h2>ACCESS GRANTED</h2>
+    <p>Ключ принят. Архив открыт.</p>
+    <div class="file">5 — 002 <small>ЗАПИСЬ СЛЕДУЮЩЕГО ЭТАПА // ПОКА НЕДОСТУПНА</small></div>
+    <div class="file">ATTACHMENT_01 <small>ФОТОГРАФИЯ // ПОВРЕЖДЁННЫЙ ФАЙЛ</small></div>
+    <div class="file">AUDIO_FRAGMENT <small>АУДИОЗАПИСЬ // ОЖИДАЕТ РАСШИФРОВКИ</small></div>
+    <p class="warning">ПРИМЕЧАНИЕ: ЭТО ТЕСТОВЫЙ АРХИВ. МАТЕРИАЛЫ ВТОРОГО ЭТАПА ДОБАВИМ ПОЗЖЕ.</p>
+  </section>
+  <div class="warning">SESSION LOG: 00:00:05<br>CONNECTION: UNVERIFIED<br>DO NOT CLOSE THIS PAGE.</div>
+</main>
+<script>
+const input=document.getElementById('key');
+const message=document.getElementById('message');
+const archive=document.getElementById('archive');
+function unlock(){
+  if(input.value.trim().toUpperCase()==='ORBIT'){
+    message.textContent='KEY ACCEPTED // ARCHIVE UNLOCKED';
+    message.style.color='#91a98f';
+    archive.style.display='block';
+  }else{
+    message.textContent='ACCESS DENIED // UNKNOWN KEY';
+    message.style.color='#a43b3b';
+    archive.style.display='none';
+  }
+}
+document.getElementById('submit').addEventListener('click',unlock);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+</script>
+</body>
+</html>
